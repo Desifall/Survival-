@@ -72,32 +72,3 @@ let last=performance.now();function loop(now){let dt=Math.min((now-last)/1000,.0
 </script>
 </body>
 </html>
-'''
-with open(os.path.join(base,"index.html"),"w",encoding="utf-8") as f:f.write(html)
-with open(os.path.join(base,"README.md"),"w",encoding="utf-8") as f:
- f.write("""# SURVIVAL — JavaScript Zombie Island Prototype
-Owner & Creator: Carl Ivan S. Velasquez
-
-## Run locally
-Open `index.html` in a modern browser. No build tools are needed.
-
-## GitHub Pages
-1. Create a GitHub repository named `SURVIVAL`.
-2. Upload `index.html` and this README.
-3. Go to Settings → Pages.
-4. Under Build and deployment, select Deploy from a branch, branch `main`, folder `/root`.
-5. Save. GitHub Pages will publish your browser game.
-
-## Controls
-- PC: WASD / arrow keys to move, Shift sprint, mouse aim, click shoot.
-- Mobile: touch joystick and FIRE button.
-
-## Prototype note
-This is a single-player browser prototype. Online multiplayer requires a Node.js server and WebSocket/Socket.IO synchronization, which is not included in this first playable demo.
-""")
-zip_path="/mnt/data/SURVIVAL_JavaScript_Game.zip"
-with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as z:
- for root,dirs,fs in os.walk(base):
-  for n in fs:
-   p=os.path.join(root,n);z.write(p,os.path.relpath(p,base))
-print(zip_path)
